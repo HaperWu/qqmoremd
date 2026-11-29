@@ -1,7 +1,20 @@
 # qqmoremd
 
+[![Release](https://img.shields.io/github/v/release/HaperWu/qqmoremd?display_name=tag&color=7E57C2)](https://github.com/HaperWu/qqmoremd/releases/latest)
+[![Target](https://img.shields.io/badge/QQ-9.3.85-07C160)](https://github.com/HaperWu/qqmoremd)
+[![API](https://img.shields.io/badge/Xposed%20API-102-3DDC84)](https://github.com/HaperWu/qqmoremd)
+
 > 一个基于 **LSPosed / libxposed API 102** 的 QQ 换肤与 Material You 主题模块。
 > 目标宿主：`com.tencent.mobileqq` **9.3.85**。模块包名：`io.github.haperwu.qqmoremd`。
+
+### 下载
+
+| 版本 | 安装包 | 说明 |
+|---|---|---|
+| [v0.1.0](https://github.com/HaperWu/qqmoremd/releases/tag/v0.1.0) | [`app-release.apk`](https://github.com/HaperWu/qqmoremd/releases/download/v0.1.0/app-release.apk) | 首个可用版本，已附 sha256 校验值 |
+
+安装后需在 **LSPosed → 模块 → qqmoremd → 作用域**勾选 **QQ**，再重启 QQ。
+详细步骤见 [docs/使用说明.md](docs/使用说明.md)。
 
 ---
 
