@@ -6,6 +6,8 @@
 
 > 一个基于 **LSPosed / libxposed API 102** 的 QQ 换肤与 Material You 主题模块。
 > 目标宿主：`com.tencent.mobileqq` **9.3.85**。模块包名：`io.github.haperwu.qqmoremd`。
+>
+> 📦 **已收录于 LSPosed 模块仓库**：<https://modules.lsposed.org/module/io.github.haperwu.qqmoremd/>
 
 ### 下载
 
