@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 气泡主体 -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M38,30h32a16,16 0 0 1 16,16v12a16,16 0 0 1 -16,16h-32a16,16 0 0 1 -16,-16v-12a16,16 0 0 1 16,-16z" />
+    <!-- 气泡尾巴 -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M34,72l0,14l14,-14z" />
+    <!-- 眼睛 -->
+    <path
+        android:fillColor="#FF6750A4"
+        android:pathData="M45,50m-5.5,0a5.5,5.5 0 1,0 11,0a5.5,5.5 0 1,0 -11,0" />
+    <path
+        android:fillColor="#FF6750A4"
+        android:pathData="M63,50m-5.5,0a5.5,5.5 0 1,0 11,0a5.5,5.5 0 1,0 -11,0" />
+</vector>

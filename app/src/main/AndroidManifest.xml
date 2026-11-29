@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+      qqmoremd —— QQ 美化模块（LSPosed / libxposed API 102）。
+
+      模块本身在 QQ 进程里运行；这个 APK 既是模块又是设置界面宿主：
+      - ConfigActivity：LSPosed 模块设置入口 + 桌面图标入口；
+      - MqSettingsProvider：把设置暴露给 QQ 进程读取（跨进程配置通道）。
+    -->
+
+    <queries>
+        <!-- 配置读取通道：QQ 进程通过该 Provider 读取模块设置 -->
+        <provider android:authorities="io.github.haperwu.qqmoremd.settings" />
+    </queries>
+
+    <application
+        android:name=".QqMoreMdApplication"
+        android:allowBackup="false"
+        android:directBootAware="true"
+        android:enableOnBackInvokedCallback="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.qqmoremd">
+
+        <activity
+            android:name=".ui.ConfigActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:launchMode="singleTop">
+            <!-- LSPosed 模块设置入口 -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="de.robv.android.xposed.category.MODULE_SETTINGS" />
+            </intent-filter>
+        </activity>
+
+        <activity-alias
+            android:name=".ui.ConfigActivityLauncher"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:targetActivity=".ui.ConfigActivity">
+            <!-- 桌面图标入口 -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!--
+          设置读取通道：QQ 进程通过该 Provider 读取模块设置。
+          模块 App 进程被杀后系统会按需重新拉起 Provider。
+        -->
+        <provider
+            android:name=".core.MqSettingsProvider"
+            android:authorities="io.github.haperwu.qqmoremd.settings"
+            android:directBootAware="true"
+            android:exported="true" />
+
+        <!--
+          设置回写通道：宿主进程（QQ 里的悬浮面板）改过配色后用广播发到这里。
+          宿主侧写不了远端偏好、也解析不了上面的 Provider，广播是唯一可用的通道。
+        -->
+        <receiver
+            android:name=".core.MqSettingsReceiver"
+            android:directBootAware="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="io.github.haperwu.qqmoremd.action.PUSH_SETTINGS" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

@@ -1,0 +1,26 @@
+# Gradle / 构建产物
+.gradle/
+build/
+app/build/
+.kotlin/
+local.properties
+
+# 签名材料（绝对不要提交）
+signing.properties
+*.jks
+*.keystore
+
+# 逆向分析用的临时产物（QQ APK 体积 800MB）
+.apk/
+
+# 参考项目（GPL-3.0 第三方仓库，仅作本地参考，不随本仓库分发）
+Material3TIM/
+
+# 编辑器 / 日志
+.idea/
+*.iml
+*.log
+
+# Python 缓存
+__pycache__/
+*.pyc

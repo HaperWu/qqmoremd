@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- 工程内没有引入 Material Components XML 库（com.google.android.material），
+         因此这里使用平台自带的 Material Light NoActionBar 主题；
+         真正的配色由 Compose 侧的 MaterialTheme / MiuixTheme 接管。 -->
+    <style name="Theme.qqmoremd" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/qqmoremd_surface_light</item>
+        <item name="android:statusBarColor">@color/qqmoremd_status_bar_light</item>
+        <item name="android:navigationBarColor">@color/qqmoremd_surface_light</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+</resources>

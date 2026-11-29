@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">qqmoremd</string>
+    <string name="settings_title">qqmoremd 设置</string>
+
+    <!-- ==================== 分组标题 ==================== -->
+    <string name="section_basic">基础</string>
+    <string name="section_color">配色</string>
+    <string name="section_appearance">外观</string>
+    <string name="section_system_bars">系统栏</string>
+    <string name="section_advanced">高级</string>
+    <string name="section_about">关于</string>
+
+    <!-- ==================== 基础 ==================== -->
+    <string name="label_enabled">模块总开关</string>
+    <string name="hint_enabled_on">已启用，重启 QQ 后生效</string>
+    <string name="hint_enabled_off">已停用，QQ 保持原始外观</string>
+    <string name="label_ui_style">界面风格</string>
+    <string name="hint_ui_style">设置页使用 Material 3 还是 Miuix</string>
+    <string name="ui_style_material">Material 3</string>
+    <string name="ui_style_miuix">Miuix</string>
+    <string name="action_switch_ui">切换界面</string>
+
+    <!-- ==================== 配色 ==================== -->
+    <string name="label_color_mode">配色模式</string>
+    <string name="hint_color_mode">整体使用浅色还是深色配色</string>
+    <string name="color_mode_system">跟随系统</string>
+    <string name="color_mode_light">浅色</string>
+    <string name="color_mode_dark">深色</string>
+    <string name="label_dynamic_color">使用系统动态取色</string>
+    <string name="hint_dynamic_color">从系统壁纸提取主题色（Android 12 及以上）</string>
+    <string name="label_palette_style">调色板风格</string>
+    <string name="hint_palette_style">决定 Material You 色板的生成方式</string>
+    <string name="palette_tonal_spot">TonalSpot 柔和</string>
+    <string name="palette_vibrant">Vibrant 鲜艳</string>
+    <string name="palette_expressive">Expressive 表现力</string>
+    <string name="palette_content">Content 内容</string>
+    <string name="palette_fruit_salad">FruitSalad 水果沙拉</string>
+    <string name="palette_neutral">Neutral 中性</string>
+    <string name="label_seed_color">手动种子色</string>
+    <string name="hint_seed_color">形如 #6750A4，关闭动态取色后生效</string>
+    <string name="seed_color_label">种子色</string>
+    <string name="seed_color_error">颜色格式无效，请输入 #RRGGBB</string>
+    <string name="seed_color_presets">预设颜色</string>
+
+    <!-- ==================== 外观 ==================== -->
+    <string name="label_skin_level">换肤强度</string>
+    <string name="hint_skin_level">范围越大，对 QQ 原界面影响越多</string>
+    <string name="skin_off">关闭</string>
+    <string name="skin_basic">基础</string>
+    <string name="skin_full">完整</string>
+    <string name="label_corner_radius">圆角半径</string>
+    <string name="hint_corner_radius">统一控制卡片与气泡的圆角</string>
+    <string name="corner_radius_value">%1$d dp</string>
+
+    <!-- ==================== 系统栏 ==================== -->
+    <string name="label_status_bar">状态栏样式</string>
+    <string name="hint_status_bar">调整 QQ 状态栏的底色与图标</string>
+    <string name="label_nav_bar">导航栏样式</string>
+    <string name="hint_nav_bar">调整 QQ 导航栏的底色与图标</string>
+    <string name="bar_default">保持原样</string>
+    <string name="bar_transparent">透明</string>
+    <string name="bar_transparent_light">透明 + 浅色图标</string>
+
+    <!-- ==================== 高级 ==================== -->
+    <string name="label_force_dark_text">强制深色文字</string>
+    <string name="hint_force_dark_text">在浅色背景上强制使用深色文字</string>
+    <string name="label_overlay">Compose 覆盖层</string>
+    <string name="hint_overlay">实验功能：用 Compose 覆盖层渲染 QQ 界面</string>
+    <string name="label_log">调试日志</string>
+    <string name="hint_log">向 logcat 输出模块调试信息</string>
+
+    <!-- ==================== 关于 ==================== -->
+    <string name="about_module_label">模块名称</string>
+    <string name="about_version_label">版本</string>
+    <string name="about_version">%1$s</string>
+    <string name="about_target_qq_label">目标 QQ 版本</string>
+    <string name="about_target_qq">9.3.85</string>
+    <string name="about_description">基于 LSPosed / Xposed API 的 QQ 换肤与 Material You 主题模块</string>
+    <string name="about_restart_hint">设置变更后需重启 QQ 生效</string>
+
+</resources>

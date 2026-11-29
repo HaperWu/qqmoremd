@@ -1,0 +1,4 @@
+storeFile=qqmoremd-release.jks
+storePassword=CHANGE_ME
+keyAlias=qqmoremd
+keyPassword=CHANGE_ME

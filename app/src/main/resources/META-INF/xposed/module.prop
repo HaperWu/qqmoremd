@@ -1,0 +1,10 @@
+id=io.github.haperwu.qqmoremd
+name=qqmoremd
+version=0.1.0
+versionCode=1
+author=haperwu
+description=Material 3 风格的 QQ 美化模块：MD3 动态配色换肤、沉浸式系统栏、圆角统一。
+minApiVersion=102
+targetApiVersion=102
+staticScope=true
+autoHotReload=false

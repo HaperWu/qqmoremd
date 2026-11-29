@@ -1,0 +1,116 @@
+plugins {
+    id 'com.android.application'
+    // Compose 编译器插件（版本与 buildscript 中的 KGP 2.4.21 严格一致）
+    id 'org.jetbrains.kotlin.plugin.compose'
+}
+
+// 显式签名：未提供 signing.properties 时回退到 AGP 默认 debug 签名，保证工程开箱可构建。
+def signingPropertiesFile = rootProject.file(
+        System.getenv('ANDROID_SIGNING_PROPERTIES') ?: 'signing.properties')
+def signingProperties = new Properties()
+def hasSigning = signingPropertiesFile.isFile()
+if (hasSigning) {
+    signingPropertiesFile.withInputStream { signingProperties.load(it) }
+}
+def signingReady = hasSigning &&
+        ['storeFile', 'storePassword', 'keyAlias', 'keyPassword'].every { key ->
+            signingProperties.getProperty(key)?.trim()
+        }
+def signingStoreFile = null
+if (signingReady) {
+    signingStoreFile = new File(signingProperties.getProperty('storeFile'))
+    if (!signingStoreFile.isAbsolute()) {
+        signingStoreFile = new File(signingPropertiesFile.parentFile, signingProperties.getProperty('storeFile'))
+    }
+    if (!signingStoreFile.isFile()) {
+        throw new GradleException('Configured signing keystore does not exist: ' + signingStoreFile)
+    }
+} else {
+    logger.warn('qqmoremd: signing.properties not found/incomplete - falling back to the default debug signing key.')
+}
+
+android {
+    namespace 'io.github.haperwu.qqmoremd'
+    // libxposed api/service 102.0.0 的 AAR 元数据要求 compileSdk >= 37。
+    compileSdk 37
+    // Miuix 0.9.5-rc01 的 AAR 元数据要求 minCompileSdk=37 且 minCompileMinorSdk=2。
+    compileSdkMinor 2
+
+    defaultConfig {
+        applicationId 'io.github.haperwu.qqmoremd'
+        minSdk 26
+        targetSdk 37
+        versionCode 1
+        versionName '0.1.0'
+    }
+
+    signingConfigs {
+        if (signingReady) {
+            stable {
+                storeFile signingStoreFile
+                storePassword signingProperties.getProperty('storePassword')
+                keyAlias signingProperties.getProperty('keyAlias')
+                keyPassword signingProperties.getProperty('keyPassword')
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            if (signingReady) {
+                signingConfig signingConfigs.stable
+            }
+        }
+        release {
+            if (signingReady) {
+                // 提供自签密钥：release 与 debug 用同一份证书，升级时不会出现签名不一致
+                signingConfig signingConfigs.stable
+            } else {
+                // 没有提供 signing.properties 时，用 AGP 内置的本地 debug 证书给 release 签名。
+                signingConfig signingConfigs.getByName('debug')
+            }
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        buildConfig true
+        // 配置界面改用 Compose（MD3 / Miuix 双主题）
+        compose true
+    }
+
+    packaging {
+        resources {
+            excludes += ['META-INF/*.kotlin_module', 'META-INF/DEPENDENCIES', 'META-INF/LICENSE*', 'META-INF/NOTICE*']
+        }
+    }
+}
+
+dependencies {
+    // libxposed API 102（模块入口依赖 api/annotation 构件，运行期由框架注入）
+    compileOnly 'io.github.libxposed:api:102.0.0'
+    compileOnly 'io.github.libxposed:annotation:1.0.0'
+    implementation 'io.github.libxposed:service:102.0.0'
+
+    implementation 'androidx.core:core-ktx:1.13.1'
+
+    // ---- Compose 配置界面（MD3 / Miuix 双主题）----
+    implementation 'androidx.activity:activity-compose:1.13.0'
+    implementation 'androidx.compose.material3:material3:1.5.0'
+    // Miuix 0.9.5-rc01（Compose Multiplatform 1.13.0-rc01 / Kotlin 2.4.21）
+    implementation 'top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc01'
+    implementation 'top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc01'
+    implementation 'top.yukonga.miuix.kmp:miuix-icons-android:0.9.5-rc01'
+
+    // ---- Material You 调色板（HCT / CAM16 / MD3 Scheme）----
+    // 与 Miuix 共用同一份 material-color-utilities 6.0.0，避免材质色工具版本冲突。
+    implementation 'com.materialkolor:material-color-utilities-android:6.0.0'
+
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- 少量占位颜色：界面主体配色由 Compose 主题（Material 3 / Miuix）在运行时决定，
+         这里仅供 AndroidManifest / 启动阶段使用。 -->
+    <color name="qqmoremd_brand_primary">#FF6750A4</color>
+    <color name="qqmoremd_brand_on_primary">#FFFFFFFF</color>
+    <color name="qqmoremd_surface_light">#FFFDF7FF</color>
+    <color name="qqmoremd_surface_dark">#FF141218</color>
+    <color name="qqmoremd_status_bar_light">#FFFDF7FF</color>
+    <color name="qqmoremd_status_bar_dark">#FF141218</color>
+
+</resources>
